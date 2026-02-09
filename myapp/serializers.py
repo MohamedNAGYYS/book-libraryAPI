@@ -24,22 +24,3 @@ class LibrarySerializer(serializers.ModelSerializer):
         fields = ['id', 'title', 'description', 'author', 'published_year', 'genre', 'genre_id', 'created_at', 'updated_at']
         read_only_fields  = ['created_at', 'updated_at']
         
-
-# My Notes:
-"""
-I use nested serializer because Library has a genre  field (foreignkey) and API returns just number (id)
-Nested Serializer shows my the book, also shows me what is inside by using the id
-
-Here I change the serializer, and never chagne the DB
-
-
-
-GernreSerializer(read_only=True) -> It just shows the full genre object when sending data to Frontend. 
-And I use read_only because it is just for displaying to the user.
-
-
-gernre = serializers.PrimaryKeyRelatedField() -> I let the backend to save that ID in DB.
-source = 'genre' -> I tell DRF, set that field to genre FK in model
-write_only -> It is just used for input.
-
-"""

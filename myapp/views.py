@@ -20,13 +20,6 @@ class BookCreateView(generics.CreateAPIView):
         serializer.save(user= self.request.user)
 
 
-    # Users gotta be authenticated first to create or add books
-    # def dispatch(self, request,*args, **kwargs):
-    #     if not request.user.is_authenticated:
-    #         return Response({'error':'You must be authenticated to add.'}, status=status.HTTP_401_UNAUTHORIZED)
-    #     super().dispatch(request, *args, **kwargs)
-
-
 class BookListView(generics.ListAPIView):
     queryset = Library.objects.all()
     serializer_class = LibrarySerializer
@@ -41,26 +34,9 @@ class UpdateBookView(generics.UpdateAPIView):
     serializer_class = LibrarySerializer
     permission_classes = [permissions.IsAuthenticated, IsOwner]
     
-    # def dispatch(self, request,*args, **kwargs):
-    #     if not request.user.is_authenticated:
-    #         return Response({'error':'You must be authenticated to update.'}, status=status.HTTP_401_UNAUTHORIZED)
-    #     return super().dispatch(request, *args, **kwargs)
-
-    # def get_queryset(self):
-    #     return Library.objects.filter(user=self.request.user) # Only allow the user to update their own books
-
 
 
 class DeleteBookView(generics.DestroyAPIView):
     serializer_class = LibrarySerializer
     permission_classes = [permissions.IsAuthenticated, IsOwner]
     
-    # def dispatch(self, request,*args, **kwargs):
-    #     if not request.user.is_authenticated:
-    #         return Response({'error':'You must be authenticated to delete.'}, status=status.HTTP_401_UNAUTHORIZED)
-    #     return super().dispatch(request, *args, **kwargs)
-
- 
-    # Only return the books to the current logged-id user
-    # def get_queryset(self):
-    #     return Library.objects.filter(user=self.request.user) # Only allow the user to update their own books
